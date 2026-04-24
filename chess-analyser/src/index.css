@@ -1,0 +1,438 @@
+/* ===============================
+   Chess Dark Theme – Base
+   =============================== */
+
+:root {
+  /* Typography */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Color scheme */
+  color-scheme: dark;
+
+  /* Core colors */
+  --bg-main: #121212;
+  --bg-surface: #1c1c1c;
+  --bg-surface-alt: #232323;
+
+  --text-primary: #ededed;
+  --text-secondary: #b5b5b5;
+  --text-muted: #8a8a8a;
+
+  /* Accent – wood tone */
+  --accent: #b08968;
+  --accent-hover: #c9a27c;
+  --accent-active: #8f6b4e;
+
+  /* Borders & dividers */
+  --border-subtle: #2a2a2a;
+
+  /* Status */
+  --danger: #7a2e2e;
+  --success: #3a6b4f;
+
+  /* Apply defaults */
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===============================
+   Global elements
+   =============================== */
+
+body {
+  margin: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+}
+
+a {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+}
+
+/* ===============================
+   Buttons
+   =============================== */
+
+button {
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  padding: 0.6em 1.4em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  border-color: var(--accent);
+  background-color: var(--bg-surface-alt);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   Bootstrap primary override
+   =============================== */
+
+.btn-primary {
+  background-color: var(--accent)!important;
+  border-color: var(--accent)!important;
+  color: #121212;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--accent-hover)!important;
+  border-color: var(--accent-hover)!important;
+  color: #121212;
+}
+
+.btn-primary:disabled {
+  background-color: var(--accent-active);
+  border-color: var(--accent-active);
+}
+
+a.btn {
+  color: var(--text-primary)!important;
+  text-decoration: none;
+}
+
+a.btn:hover,
+a.btn:focus {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.btn-outline-light {
+  color: var(--text-secondary)!important;
+  background-color: transparent!important;
+  border-color: var(--accent)!important;
+}
+
+.btn-outline-light:hover {
+  color: var(--text-primary);
+  background-color: var(--accent-hover)!important;
+  border-color: var(--accent);
+}
+
+.btn-primary,
+.btn.primary {
+  background-color: var(--accent)!important;
+  color: #121212;
+  border: none;
+}
+
+.btn-primary:hover,
+.btn.primary:hover {
+  background-color: var(--accent-hover);
+  color: #121212;
+}
+
+
+/* ===============================
+   Navigation links (stable)
+   =============================== */
+
+.nav-link-custom {
+  position: relative;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.nav-link-custom:hover {
+  color: var(--accent);
+}
+
+.nav-link-custom.active {
+  color: var(--accent);
+  box-shadow: 0 2.5px 0 0 var(--accent);
+  border-radius: 4px;
+}
+
+/* Kill browser/Bootstrap underline */
+.nav-link-custom:focus,
+.nav-link-custom:focus-visible,
+.nav-link-custom:active {
+  outline: none;
+  text-decoration: none !important;
+}
+
+.dropdown-toggler:hover {
+    color: var(--accent) !important;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+}
+
+.dropdown-menu {
+  border-radius: 10px;
+}
+
+
+
+/* ===============================
+   Inputs & textarea
+   =============================== */
+
+input,
+textarea {
+  background-color: var(--bg-surface)!important;
+  color: var(--text-primary)!important;
+  border: 1px solid var(--border-subtle)!important;
+  border-radius: 6px;
+  padding: 0.6em;
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1; /* Firefox fix */
+}
+
+.form-control::-webkit-input-placeholder {
+  color: var(--text-muted);
+}
+
+.form-control:-ms-input-placeholder {
+  color: var(--text-muted);
+}
+
+.form-control::-ms-input-placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-control[type="file"]::file-selector-button {
+  background-color: var(--accent);
+  color: #121212;
+  border: none;
+  padding: 0.4rem 0.75rem;
+  margin-right: 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover */
+.form-control[type="file"]::file-selector-button:hover {
+  background-color: var(--accent-hover) !important;
+  color: #ffffff !important;
+}
+
+/* Active / focus (Bootstrap + browser override fix) */
+.form-control[type="file"]::file-selector-button:active,
+.form-control[type="file"]::file-selector-button:focus {
+  background-color: var(--accent-hover) !important;
+  color: #ffffff !important;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Extra safety for Chromium */
+.form-control[type="file"]:hover::file-selector-button {
+  color: #ffffff !important;
+}
+
+/* Remove Bootstrap white flash */
+.form-control[type="file"]:hover:not(:disabled):not([readonly])::file-selector-button {
+  background-color: var(--accent-hover);
+}
+
+footer a:hover {
+  color: var(--accent)!important;
+}
+
+/* ===============================
+   Utility surfaces
+   =============================== */
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* ===== SLIDER WRAPPER ===== */
+.slider-wrapper {
+  position: relative;
+}
+
+/* ===== SLIDER ===== */
+.games-slider {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 1rem 0;
+}
+
+.games-slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== SLIDES ===== */
+.game-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  justify-content: center;
+}
+
+/* ===== CARD ===== */
+.analysis-card {
+  width: -webkit-fill-available;
+  border-radius: 20px;
+  padding: 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.analysis-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.analysis-body {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.accordion {
+  --bs-accordion-color: var(--text-secondary);
+  --bs-accordion-bg: var(--bg-main);
+  --bs-accordion-active-color: var(--text-primary);
+  --bs-accordion-active-bg: var(--bg-main);
+  --bs-accordion-border-color: none;
+  --bs-accordion-border-width: none;
+  --bs-accordion-border-radius: none;
+  padding-left: 0px;
+  padding-right: 1.5rem;
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--text-muted);
+}
+
+.accordion-body {
+    padding: 1.25rem 0 1.5rem 0;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: var(--bg-main)!important;
+  color: white!important;
+}
+
+.accordion-button::after {
+  filter: invert(1);
+}
+
+/* ===== ARROWS ===== */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  display: flex;              
+  align-items: center;        
+  justify-content: center;  
+
+  width: 45px;
+  height: 25px;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slider-arrow.left {
+  left: -75px;
+  height: 100px;
+}
+
+.slider-arrow.right {
+  right: -75px;
+  height: 100px;
+}
+
+
+/* ===============================
+   Scrollbar (optional but sexy)
+   =============================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f2f2f;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-active);
+}
