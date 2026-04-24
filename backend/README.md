@@ -7,6 +7,7 @@ For an overview of the project structure, see the diagram below.
 
 Project Structure
 
+```
 ../chess_analyser/backend/
 ├── analyze_pgn.py
 ├── analyze_pgn.sh
@@ -45,3 +46,4 @@ Project Structure
     ├── analyze_pgn.cpython-311.pyc
     ├── analyze_pgn2.cpython-311.pyc
     └── app.cpython-311.pyc
+```
